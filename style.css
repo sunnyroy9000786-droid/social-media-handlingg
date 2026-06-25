@@ -1,0 +1,529 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* =========================
+   ROOT COLORS
+========================= */
+
+:root{
+--primary:#8B5CF6;
+--secondary:#6D28D9;
+--accent:#C084FC;
+
+--dark:#05030D;
+--dark-card:#0F0A1F;
+
+--text:#F8FAFC;
+--muted:#B8B4D1;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:linear-gradient(
+135deg,
+#05030D,
+#090513,
+#120A25
+);
+color:var(--text);
+overflow-x:hidden;
+position:relative;
+}
+
+/* =========================
+   BACKGROUND GLOW
+========================= */
+
+body::before{
+content:'';
+position:fixed;
+width:450px;
+height:450px;
+background:#7C3AED;
+filter:blur(180px);
+top:-150px;
+left:-150px;
+opacity:.25;
+z-index:-1;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:450px;
+height:450px;
+background:#A855F7;
+filter:blur(180px);
+bottom:-150px;
+right:-150px;
+opacity:.18;
+z-index:-1;
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+
+h1,h2,h3,h4{
+font-family:'Cinzel',serif;
+font-weight:700;
+}
+
+p{
+line-height:1.8;
+color:var(--muted);
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+position:sticky;
+top:0;
+z-index:999;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:rgba(5,3,13,.95);
+backdrop-filter:blur(20px);
+border-bottom:1px solid rgba(168,85,247,.15);
+}
+
+.logo{
+font-size:34px;
+font-weight:700;
+background:linear-gradient(
+90deg,
+#ffffff,
+#D8B4FE,
+#8B5CF6
+);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+display:flex;
+gap:28px;
+list-style:none;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:.3s;
+}
+
+.nav-links a:hover{
+color:#C084FC;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+padding:70px 8%;
+min-height:90vh;
+}
+
+.hero h1{
+font-size:72px;
+line-height:1.1;
+margin-bottom:25px;
+background:linear-gradient(
+90deg,
+#ffffff,
+#D8B4FE,
+#8B5CF6
+);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:18px;
+max-width:650px;
+}
+
+.hero-right img{
+width:100%;
+border-radius:30px;
+box-shadow:0 20px 60px rgba(0,0,0,.45);
+animation:float 5s ease-in-out infinite;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn{
+display:inline-block;
+padding:14px 30px;
+border-radius:50px;
+text-decoration:none;
+font-weight:600;
+background:linear-gradient(
+135deg,
+#A855F7,
+#6D28D9
+);
+color:white;
+transition:.4s;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+box-shadow:
+0 0 20px rgba(168,85,247,.4),
+0 0 40px rgba(124,58,237,.3);
+}
+
+.secondary{
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.1);
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card,
+.service-card,
+.price-card,
+.counter-box,
+.contact-info,
+.faq-item{
+background:rgba(255,255,255,.04);
+backdrop-filter:blur(18px);
+border:1px solid rgba(168,85,247,.15);
+border-radius:24px;
+transition:.4s;
+}
+
+.card:hover,
+.service-card:hover,
+.price-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(168,85,247,.12);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section{
+padding:60px 8%;
+}
+
+.page-hero{
+text-align:center;
+padding:90px 8% 40px;
+}
+
+.page-hero h1{
+font-size:58px;
+margin-bottom:15px;
+}
+
+/* =========================
+   COUNTERS
+========================= */
+
+.counter-section{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.counter-box{
+padding:35px;
+text-align:center;
+}
+
+.counter-box h2{
+font-size:54px;
+color:#C084FC;
+}
+
+/* =========================
+   SERVICES
+========================= */
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.service-card{
+padding:35px;
+}
+
+.service-card i{
+font-size:42px;
+color:#C084FC;
+margin-bottom:20px;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
+.about-grid img{
+width:100%;
+border-radius:25px;
+}
+
+.why-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+/* =========================
+   PORTFOLIO
+========================= */
+
+.portfolio-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:25px;
+}
+
+.portfolio-card{
+position:relative;
+overflow:hidden;
+border-radius:24px;
+}
+
+.portfolio-card img{
+width:100%;
+height:350px;
+object-fit:cover;
+transition:.5s;
+}
+
+.overlay-card{
+position:absolute;
+inset:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,.85);
+opacity:0;
+transition:.4s;
+}
+
+.portfolio-card:hover img{
+transform:scale(1.08);
+}
+
+.portfolio-card:hover .overlay-card{
+opacity:1;
+}
+
+/* =========================
+   PRICING
+========================= */
+
+.pricing-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.price-card{
+padding:40px;
+text-align:center;
+}
+
+.price-card h1{
+font-size:48px;
+color:#C084FC;
+margin:20px 0;
+}
+
+.popular{
+border:2px solid #A855F7;
+}
+
+/* =========================
+   FAQ
+========================= */
+
+.faq-section{
+max-width:900px;
+margin:auto;
+}
+
+.faq-item{
+margin-bottom:15px;
+overflow:hidden;
+}
+
+.faq-question{
+width:100%;
+background:none;
+border:none;
+padding:22px;
+font-size:18px;
+font-weight:600;
+color:white;
+cursor:pointer;
+display:flex;
+justify-content:space-between;
+}
+
+.faq-answer{
+max-height:0;
+overflow:hidden;
+transition:.4s;
+padding:0 22px;
+}
+
+.faq-answer p{
+padding-bottom:20px;
+}
+
+.faq-item.active .faq-answer{
+max-height:250px;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact-section{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:35px;
+}
+
+.contact-form{
+display:flex;
+flex-direction:column;
+}
+
+.contact-form input,
+.contact-form textarea{
+padding:16px;
+margin-bottom:15px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(168,85,247,.15);
+border-radius:12px;
+color:white;
+}
+
+.contact-form textarea{
+min-height:180px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+padding:40px;
+text-align:center;
+margin-top:50px;
+border-top:1px solid rgba(168,85,247,.15);
+}
+
+.socials a{
+color:white;
+font-size:24px;
+margin:0 10px;
+}
+
+.socials a:hover{
+color:#C084FC;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0);}
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:992px){
+
+.hero,
+.about-grid,
+.contact-section{
+grid-template-columns:1fr;
+}
+
+.services-grid,
+.portfolio-grid,
+.pricing-grid,
+.counter-section,
+.why-grid{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:50px;
+}
+
+}
+
+@media(max-width:768px){
+
+.navbar{
+flex-direction:column;
+gap:15px;
+}
+
+.nav-links{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero h1{
+font-size:38px;
+}
+
+.logo{
+font-size:28px;
+}
+
+.btn{
+display:block;
+margin-bottom:15px;
+text-align:center;
+}
+
+}
